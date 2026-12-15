@@ -1,6 +1,6 @@
 # Archetypes
 
-Kickers: see SKILL.md (0–2 per email; newsletters up to 4). Where a shape below mentions a label, it is the
+Kickers: see SKILL.md (0–2 per email; newsletters up to 3). Where a shape below mentions a label, it is the
 one allowed, not one per section.
 
 Pick the closest one. Each says what the email must do, its **minimum content** (the edit

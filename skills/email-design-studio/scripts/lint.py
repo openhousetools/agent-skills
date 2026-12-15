@@ -181,6 +181,11 @@ JS = r"""
         if (ca.getBoundingClientRect().width < 150 || cb.getBoundingClientRect().width < 150) continue;
         const ta = ownText(A.el), al = getComputedStyle(A.el).textAlign; if (!(gap < 12 || ta.length <= 12 || al === 'right' || al === 'end')) continue;
         out.collide.push(`"${ownText(A.el).slice(0, 16)}" ends ${Math.round(gap)}px before "${ownText(B.el).slice(0, 16)}"`); } } }
+  // --- page ground: the background behind the first section's content
+  { const pick = el => { for (let a = el; a; a = a.parentElement) { const b = getComputedStyle(a).backgroundColor; if (b && b !== 'rgba(0, 0, 0, 0)') return b; } return 'rgb(255, 255, 255)'; };
+    const cnt = {}; for (const y of [0.08, 0.2, 0.35, 0.5, 0.65, 0.8, 0.92]) { window.scrollTo(0, document.documentElement.scrollHeight * y - 300);
+      for (const x of [6, 594]) { const e = document.elementFromPoint(x, 300); if (e) { const b = pick(e); cnt[b] = (cnt[b] || 0) + 1; } } }
+    window.scrollTo(0, 0); out.page = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0][0]; }
   // --- image corner treatments (inset photos)
   out.radii = {};
   for (const img of document.images) { if (!vis(img)) continue; const r = img.getBoundingClientRect(); if (r.width < 120 || r.width > 590 || r.left <= 1 || r.right >= 599) continue;
@@ -238,12 +243,17 @@ def lint(path, limit_kickers=2):
     res.append(("WARN" if rg else "ok", f"ragged paragraph lines (forced break or glued words? reword instead): {rg[:6]}" if rg else "no ragged paragraph lines"))
     co = sorted(set(r["collide"]))
     res.append(("WARN" if co else "ok", f"text of one cell ends < 24px before the next cell's text on the same line (reads as one line): {co[:5]}" if co else "grid cells keep clear of each other"))
+    import re as _re
+    m = _re.findall(r"[\d.]+", r.get("page") or "")
+    if len(m) >= 3:
+        R, G, B = (float(x) for x in m[:3]); warm = min(R, G, B) >= 225 and (R, G, B) != (255, 255, 255) and R - B >= 6 and G - B >= 3
+        res.append(("WARN" if warm else "ok", f"page colour rgb({R:.0f},{G:.0f},{B:.0f}) is a warm off-white (the generated-email default): keep it only with a reason (product photos' own ground; craft, food or print brand), otherwise use white, a cool grey or a brand colour" if warm else f"page colour rgb({R:.0f},{G:.0f},{B:.0f})"))
     rad = r["radii"]
     res.append(("WARN" if len(rad) > 1 else "ok", f"inset photos use {len(rad)} corner treatments (want one): " + "; ".join(f"{k}: {v[:4]}" for k, v in rad.items()) if len(rad) > 1 else "one corner treatment on inset photos"))
     return res
 
 if __name__ == "__main__":
-    lim = 4 if "--newsletter" in sys.argv else 2
-    res = lint(sys.argv[1], lim)
+    lim = 3 if "--newsletter" in sys.argv else 2
+    res = lint(next(a for a in sys.argv[1:] if not a.startswith('--')), lim)
     for lvl, msg in res: print(f"[{lvl}] {msg}")
     sys.exit(1 if any(l == "FAIL" for l, _ in res) else 0)

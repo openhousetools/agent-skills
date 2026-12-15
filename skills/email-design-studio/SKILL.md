@@ -202,11 +202,23 @@ ends within 24px of the next card's title on the same line (put it under the tit
 Two statements on one line (issue line + tagline) sit at opposite edges with ≥ 32px between
 them, or stack; text keeps ≥ 16px from a photo edge above or below it.
 
+**The page colour is a decision, not a default.** ("Paper" below only means the page
+ground.) A warm off-white or cream page is what every generated email reaches for; three
+brands in a row on beige read as one template. Choose it per brand and name the reason in
+the decision comment:
+- plain white `#FFFFFF`: the default for product retail, catalogues, apps and tech, and
+  wherever product photos sit on white;
+- a cool light grey: technical, outdoor and quiet brands;
+- a saturated or dark ground: loud brands, night, luxury, events;
+- a warm off-white or cream: only with a stated reason (it is the product photos' own
+  ground so the photos melt in, or the brand is craft, food, paper or print).
+The lint warns on a warm off-white page; keep it only if you can give that reason.
+
 **Colour.** One paper, one ink (rarely pure black), one accent used sparingly (for loud
 brands the accent is the brand colour and may fill the hero and closing bands). Loud and
 playful brands: at least one full-bleed section in a deep, saturated colour with
-high-contrast type; adjacent sections must differ clearly in value. White cards on cream
-vanish: cards need a clear value step or a border. No decorative gradients. Band colours: paper, ink, one accent and at most two tints (editorial: one tint);
+high-contrast type; adjacent sections must differ clearly in value. White cards on a near-white
+page vanish: cards need a clear value step or a border. No decorative gradients. Band colours: paper, ink, one accent and at most two tints (editorial: one tint);
 more than that and the email turns into a patchwork. The accent is never also a chart
 series colour.
 Loud and playful brands: the hero sits on a saturated brand-colour band, not on paper or a
@@ -226,7 +238,8 @@ through its image or illustration or a coloured headline — not a new band grou
 - **Kickers (small labels above headlines) are off by default.** Strong emails let the
   headline stand on its own; a row of tiny uppercase or monospace labels ("NEW IN",
   "FROM THE DESIGN ROOM", "STEP 01") is the most common tell of a generated email.
-  Use 0 in most emails, at most 2 (newsletters: at most 4, department names included; a
+  Use 0 in most emails, at most 2 (newsletters: at most 3, department names included; further
+  departments use a rule or a larger heading; a
   status line inside a drawn app screen is not a kicker), and only when the label carries real information
   the headline can't (an issue date, a newsletter department name). Never a kicker over
   the hero headline *and* the intro; never one per section; never decorative mono labels
@@ -383,6 +396,7 @@ idea, and enlarge what stays. Never go below the archetype's minimum content.
 
 Checklist:
 - [ ] Thumbnail: brand and one idea clear in 2 seconds; sections separate?
+- [ ] Page colour chosen for this brand (white unless there is a reason), reason in the comment?
 - [ ] One dominant device and a signature module, visible?
 - [ ] One idea + solid primary CTA in the first ~750px; every CTA near its headline?
 - [ ] Type at confident sizes (body ≥ 16px unless quiet luxury), balanced headline lines?

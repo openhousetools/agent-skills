@@ -3,7 +3,8 @@ and 2x zoom crops (<out>-zoom-01.png ...) of ~450px slices for craft checks.
 Usage: python3 render.py email.html out.png"""
 import sys, pathlib
 from playwright.sync_api import sync_playwright
-src, out = pathlib.Path(sys.argv[1]).resolve(), sys.argv[2]
+_a = [a for a in sys.argv[1:] if not a.startswith('--')]
+src, out = pathlib.Path(_a[0]).resolve(), _a[1]
 with sync_playwright() as p:
     b = p.chromium.launch()
     pg = b.new_page(viewport={"width": 600, "height": 900})
@@ -26,4 +27,4 @@ print(out, thumb, f'{n} zoom crops')
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from lint import lint
 print('--- lint (fix every FAIL; check every WARN in the zoom crops) ---')
-for lvl, msg in lint(str(src), 4 if '--newsletter' in sys.argv else 2): print(f'[{lvl}] {msg}')
+for lvl, msg in lint(str(src), 3 if '--newsletter' in sys.argv else 2): print(f'[{lvl}] {msg}')
