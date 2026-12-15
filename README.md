@@ -1,5 +1,9 @@
 # OpenHouse Agent Skills
 
+![Six marketing emails from the OpenHouse design gallery: a shoe launch, a gift guide, a homeware sale, a loyalty programme, a travel newsletter and a welcome email](assets/header.jpg)
+
+*Emails from the [OpenHouse](https://openhousecrm.com) design gallery, the standard `email-design-studio` was tuned against.*
+
 Skills for AI agents that do email marketing work, from the team behind
 [OpenHouse](https://openhousecrm.com).
 
